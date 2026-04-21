@@ -1,0 +1,19 @@
+I am creating a project - SLAM using mecanum wheeled robot.
+
+- In the lower level:
+-- I have 4 mecanum wheels with each having a 12VDC motor and an AS5600 magentic encoder for wheel tracking.The robot has an MPU9250 9-axis IMU to track acceleration, gyroscope and magnetometer.
+-- These are interfaced with the ESP32-S3 MCU.
+-- The system is powered by a 12V Li-ion battery, this battery is monitored using the 12-bit ADC of the ESP32by voltage divider circuit.
+
+- In the middle level:
+-- I have a raspberry pi 3b running ubuntu and ros2.
+-- The raspberry pi 3b has a rplidar a1m8 lidar connected using usb
+-- Whatever information we get from the lower level using the ESP32 like IMU data, encoder positions and battery voltage is relayed to the raspberry pi
+-- The motor controls are also relayed from the raspberry pi to the ESP32
+
+- In the top level:
+-- I have a computer running ubuntu + ros2, the data from the middle and the lower levels are collected and displayed on the RViz
+-- The motor control is done using SMC controller (robust) and the control values are sent to the ESP32 for each wheel motor
+-- The encoder data is used to calculate the robot position using odometry, this data is fused with the IMU data to get more accurate position using sensor fusion
+-- The LiDAR is used for SLAM
+-- This data is further fused to get more accurate localization using state estimation using Kalman filter
